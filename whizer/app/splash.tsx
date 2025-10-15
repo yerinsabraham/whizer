@@ -18,7 +18,7 @@ import { STORAGE_KEYS } from '@/constants/storage';
 const AnimatedGradient = Animated.createAnimatedComponent(LinearGradient);
 const AnimatedImage = Animated.createAnimatedComponent(Image);
 
-const LOGO = require('@/assets/images/icon.png');
+const LOGO = require('@/assets/icon.png');
 
 const BACKGROUND_COLORS = ['#050505', '#0B0B0B', '#111216'] as const;
 const GLOW_COLORS = [

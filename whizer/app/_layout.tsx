@@ -14,6 +14,7 @@ import {
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useSettingsStore } from '@/stores/settings-store';
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
@@ -40,8 +41,9 @@ export default function RootLayout() {
   }, [fontsLoaded]);
 
   const colorScheme = useColorScheme();
+  const hydrated = useSettingsStore(state => state.hydrated);
 
-  if (!fontsLoaded) {
+  if (!fontsLoaded || !hydrated) {
     return null;
   }
 
@@ -54,8 +56,10 @@ export default function RootLayout() {
         <Stack.Screen name="kyc" options={{ headerShown: false }} />
         <Stack.Screen name="home" options={{ headerShown: false }} />
         <Stack.Screen name="transactions" options={{ headerShown: false }} />
+        <Stack.Screen name="settings/index" options={{ headerShown: false }} />
+        <Stack.Screen name="settings/privacy" options={{ headerShown: false }} />
       </Stack>
-      <StatusBar style="auto" />
+      <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
     </ThemeProvider>
   );
 }

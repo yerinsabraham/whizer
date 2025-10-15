@@ -1,3 +1,3 @@
 export const STORAGE_KEYS = {
-  hasOnboarded: 'whizer:hasOnboarded',
+  hasOnboarded: 'whizer.hasOnboarded',
 } as const;

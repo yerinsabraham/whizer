@@ -1,18 +1,21 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
+  Modal,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
 
 import { theme } from '@/constants/global-theme';
 
@@ -93,11 +96,21 @@ const CATEGORY_METRICS: Record<
   wallet: { icon: 'wallet-outline', color: 'rgba(255,255,255,0.12)', accent: '#56E5A4' },
 };
 
+const PROFILE_OPTIONS = [
+  { id: 'settings' as const, label: 'Settings', icon: 'settings-outline' as const },
+  { id: 'linked-accounts' as const, label: 'Linked Accounts', icon: 'link-outline' as const },
+  { id: 'logout' as const, label: 'Log out', icon: 'log-out-outline' as const },
+] as const;
+
+const AVATAR_GRADIENT = ['rgba(86,229,164,0.32)', 'rgba(86,229,164,0.08)'] as const;
+
 export default function TransactionsScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
   const searchAnim = useRef(new Animated.Value(0)).current;
   const [isSearchActive, setIsSearchActive] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [profileSheetVisible, setProfileSheetVisible] = useState(false);
+  const profileSheet = useRef(new Animated.Value(0)).current;
 
   const handleToggleSearch = useCallback(() => {
     setIsSearchActive(prev => {
@@ -153,6 +166,18 @@ export default function TransactionsScreen() {
     outputRange: [0, 1],
   });
 
+  const sheetTranslateY = profileSheet.interpolate({
+    inputRange: [0, 1],
+    outputRange: [320, 0],
+  });
+
+  const sheetBackdropOpacity = profileSheet.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 1],
+  });
+
+  const avatarGradient = useMemo(() => AVATAR_GRADIENT, []);
+
   const formatAmount = useCallback((amount: number) => {
     const formatter = new Intl.NumberFormat('en-NG', {
       style: 'currency',
@@ -162,6 +187,55 @@ export default function TransactionsScreen() {
     });
     return formatter.format(amount);
   }, []);
+
+  const handleOpenProfileSheet = useCallback(() => {
+    if (profileSheetVisible) {
+      return;
+    }
+    setProfileSheetVisible(true);
+  }, [profileSheetVisible]);
+
+  const handleCloseProfileSheet = useCallback(
+    (callback?: () => void) => {
+      Animated.timing(profileSheet, {
+        toValue: 0,
+        duration: 220,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }).start(() => {
+        setProfileSheetVisible(false);
+        callback?.();
+      });
+    },
+    [profileSheet],
+  );
+
+  const handleProfileNavigation = useCallback(
+    (destination: (typeof PROFILE_OPTIONS)[number]['id']) => {
+      if (destination === 'settings') {
+        handleCloseProfileSheet(() => router.push('/settings'));
+        return;
+      }
+      handleCloseProfileSheet();
+      if (destination === 'logout') {
+        // TODO: Wire up logout logic.
+      }
+    },
+    [handleCloseProfileSheet],
+  );
+
+  useEffect(() => {
+    if (!profileSheetVisible) {
+      return;
+    }
+    profileSheet.setValue(0);
+    Animated.timing(profileSheet, {
+      toValue: 1,
+      duration: 260,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    }).start();
+  }, [profileSheetVisible, profileSheet]);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
@@ -184,8 +258,22 @@ export default function TransactionsScreen() {
         </Animated.View>
 
         <View style={styles.header}>
-          <View style={styles.headerSpacer} />
-          <Text style={styles.headerTitle}>Transactions</Text>
+          <View style={styles.headerTitleGroup}>
+            <TouchableOpacity
+              style={styles.headerAvatar}
+              activeOpacity={0.85}
+              onPress={handleOpenProfileSheet}
+            >
+              <LinearGradient
+                colors={avatarGradient}
+                style={StyleSheet.absoluteFill}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+              />
+              <Text style={styles.headerAvatarInitial}>SO</Text>
+            </TouchableOpacity>
+            <Text style={styles.headerTitle}>Transactions</Text>
+          </View>
           <TouchableOpacity
             style={styles.headerAction}
             activeOpacity={0.85}
@@ -280,6 +368,41 @@ export default function TransactionsScreen() {
           })}
         </Animated.ScrollView>
       </View>
+      {profileSheetVisible && (
+        <Modal
+          transparent
+          animationType="none"
+          visible={profileSheetVisible}
+          onRequestClose={() => handleCloseProfileSheet()}
+        >
+          <Animated.View style={[styles.profileSheetBackdrop, { opacity: sheetBackdropOpacity }]}>
+            <Pressable style={StyleSheet.absoluteFill} onPress={() => handleCloseProfileSheet()} />
+            <Animated.View
+              style={[
+                styles.profileSheetContainer,
+                { transform: [{ translateY: sheetTranslateY }] },
+              ]}
+            >
+              <View style={styles.profileSheetHandle} />
+              <Text style={styles.profileSheetTitle}>Your profile</Text>
+              {PROFILE_OPTIONS.map(option => (
+                <TouchableOpacity
+                  key={option.id}
+                  activeOpacity={0.85}
+                  style={styles.profileSheetItem}
+                  onPress={() => handleProfileNavigation(option.id)}
+                >
+                  <View style={styles.profileSheetIcon}>
+                    <Ionicons name={option.icon} size={18} color={theme.colors.text} />
+                  </View>
+                  <Text style={styles.profileSheetItemLabel}>{option.label}</Text>
+                  <Ionicons name="chevron-forward" size={18} color="rgba(255,255,255,0.6)" />
+                </TouchableOpacity>
+              ))}
+            </Animated.View>
+          </Animated.View>
+        </Modal>
+      )}
     </SafeAreaView>
   );
 }
@@ -305,8 +428,28 @@ const styles = StyleSheet.create({
     paddingTop: 24,
     paddingBottom: 16,
   },
-  headerSpacer: {
-    width: 32,
+  headerTitleGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  headerAvatar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(12,12,12,0.82)',
+  },
+  headerAvatarInitial: {
+    color: theme.colors.text,
+    fontSize: 14,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+    fontFamily: theme.font.family.semiBold,
   },
   headerTitle: {
     color: theme.colors.text,
@@ -440,5 +583,59 @@ const styles = StyleSheet.create({
     marginTop: 18,
     height: 1,
     backgroundColor: 'rgba(255,255,255,0.06)',
+  },
+  profileSheetBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.45)',
+    justifyContent: 'flex-end',
+  },
+  profileSheetContainer: {
+    backgroundColor: theme.colors.surface,
+    paddingTop: 16,
+    paddingBottom: 32,
+    paddingHorizontal: 24,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    gap: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.08)',
+  },
+  profileSheetHandle: {
+    alignSelf: 'center',
+    width: 48,
+    height: 4,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.6)',
+    opacity: 0.35,
+    marginBottom: 4,
+  },
+  profileSheetTitle: {
+    color: theme.colors.text,
+    fontSize: 16,
+    fontFamily: theme.font.family.semiBold,
+    letterSpacing: 0.4,
+    textAlign: 'center',
+    marginBottom: 4,
+  },
+  profileSheetItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 14,
+    gap: 14,
+  },
+  profileSheetIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(86,229,164,0.12)',
+  },
+  profileSheetItemLabel: {
+    flex: 1,
+    color: theme.colors.text,
+    fontSize: 15,
+    fontFamily: theme.font.family.medium,
   },
 });
