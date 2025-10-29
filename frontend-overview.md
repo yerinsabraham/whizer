@@ -20,19 +20,17 @@ npx create-expo-app whizer
 cd whizer
 npm install
 
-
 Create folder structure:
 
 /src
-  /components
-  /screens
-  /assets
-  /hooks
-  /context
-  /navigation
-  /services
-  /theme
-
+/components
+/screens
+/assets
+/hooks
+/context
+/navigation
+/services
+/theme
 
 Configure ESLint + Prettier + Husky
 
@@ -86,20 +84,19 @@ Letter spacing: subtle for luxury feel
 Create Global Theme File
 
 export const theme = {
-  colors: {
-    background: '#0B0B0B',
-    surface: '#1C1C1C',
-    text: '#FFFFFF',
-    accent: '#9E9E9E',
-    success: '#56E5A4',
-    error: '#E73F27'
-  },
-  font: {
-    family: 'Inter',
-    size: { small: 12, medium: 16, large: 20 }
-  },
+colors: {
+background: '#0B0B0B',
+surface: '#1C1C1C',
+text: '#FFFFFF',
+accent: '#9E9E9E',
+success: '#56E5A4',
+error: '#E73F27'
+},
+font: {
+family: 'Inter',
+size: { small: 12, medium: 16, large: 20 }
+},
 };
-
 
 Design Language:
 
@@ -378,12 +375,12 @@ Sign builds and publish
 Use feature flags for controlled rollout
 
 ⚡ FRONTEND–BACKEND ALIGNMENT
-Backend Layer	Frontend Component	Integration Notes
-AI Intent API (FastAPI)	Voice/Text Handler	Converts speech → structured transaction
-Paystack/Flutterwave API	Payment Service	Secure payment flow & verification
-User Auth API	Sign In / Sign Up	JWT handling & session persistence
-Transaction API	Transaction Screen	Real-time updates via WebSocket
-Card API	Card Management	Manage virtual + physical cards
+Backend Layer Frontend Component Integration Notes
+AI Intent API (FastAPI) Voice/Text Handler Converts speech → structured transaction
+Paystack/Flutterwave API Payment Service Secure payment flow & verification
+User Auth API Sign In / Sign Up JWT handling & session persistence
+Transaction API Transaction Screen Real-time updates via WebSocket
+Card API Card Management Manage virtual + physical cards
 🖤 UI Aesthetic Guide
 
 Theme: Matte black + steel grey + white text

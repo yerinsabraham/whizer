@@ -1,0 +1,24 @@
+﻿[project]
+name = "whizer-backend"
+version = "0.1.0"
+description = "FastAPI backend for Whizer AI payment app"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.8.0",
+    "openai>=1.30.0",
+    "rave_python",
+    "rapidfuzz",
+    "python-multipart",
+    "pydantic-settings",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.6.0",
+    "black>=24.8.0",
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+]

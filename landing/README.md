@@ -34,4 +34,4 @@ If you prefer the dashboard flow:
 4. Leave **Build Command** empty and set **Output Directory** to `.` (the `landing` folder already contains the final assets).
 5. Save the settings and trigger a deploy (automatically on push or manually via the Deploy button).
 
-That’s it — your waitlist site will be live on the generated Vercel domain (you can add a custom domain in the Domains tab).***
+That’s it — your waitlist site will be live on the generated Vercel domain (you can add a custom domain in the Domains tab).\*\*\*

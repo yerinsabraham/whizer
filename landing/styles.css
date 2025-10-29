@@ -7,8 +7,17 @@
   --color-muted: #9a9a9a;
   --color-accent: #8c8cff;
   --font-sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --glow: radial-gradient(circle at 20% 20%, rgba(140, 140, 255, 0.45), transparent 60%),
-    radial-gradient(circle at 75% 25%, rgba(192, 192, 192, 0.4), transparent 55%),
+  --glow:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(140, 140, 255, 0.45),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 75% 25%,
+      rgba(192, 192, 192, 0.4),
+      transparent 55%
+    ),
     radial-gradient(circle at 50% 80%, rgba(70, 70, 255, 0.3), transparent 60%);
 }
 
@@ -27,8 +36,13 @@ body {
   min-height: 100vh;
   font-family: var(--font-sans);
   color: var(--color-white);
-  background: radial-gradient(circle at top, rgba(140, 140, 255, 0.1), transparent 45%),
-    radial-gradient(circle at bottom, rgba(255, 255, 255, 0.04), transparent 55%),
+  background:
+    radial-gradient(circle at top, rgba(140, 140, 255, 0.1), transparent 45%),
+    radial-gradient(
+      circle at bottom,
+      rgba(255, 255, 255, 0.04),
+      transparent 55%
+    ),
     linear-gradient(120deg, var(--color-black), var(--color-dark));
   overflow-x: hidden;
 }
@@ -150,12 +164,19 @@ body {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease,
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease,
     border-color 0.35s ease;
 }
 
 .button--primary {
-  background: linear-gradient(135deg, rgba(192, 192, 192, 0.9), rgba(140, 140, 255, 0.8));
+  background: linear-gradient(
+    135deg,
+    rgba(192, 192, 192, 0.9),
+    rgba(140, 140, 255, 0.8)
+  );
   color: var(--color-black);
   box-shadow: 0 10px 35px rgba(192, 192, 192, 0.25);
 }
@@ -208,7 +229,11 @@ body {
   position: relative;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(192, 192, 192, 0.06), rgba(26, 26, 26, 0.2));
+  background: radial-gradient(
+    circle,
+    rgba(192, 192, 192, 0.06),
+    rgba(26, 26, 26, 0.2)
+  );
   display: grid;
   place-items: center;
   overflow: visible;
@@ -239,7 +264,8 @@ body {
   width: 78%;
   aspect-ratio: 1.58 / 1;
   border-radius: 24px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.6)),
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.6)),
     linear-gradient(45deg, rgba(140, 140, 255, 0.35), rgba(192, 192, 192, 0.1));
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 25px 55px rgba(0, 0, 0, 0.55);
@@ -252,7 +278,11 @@ body {
   width: 46px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(120deg, rgba(192, 192, 192, 0.85), rgba(140, 140, 255, 0.4));
+  background: linear-gradient(
+    120deg,
+    rgba(192, 192, 192, 0.85),
+    rgba(140, 140, 255, 0.4)
+  );
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
 }
 
@@ -267,7 +297,11 @@ body {
 .card__wave {
   width: 60%;
   height: 3px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(192, 192, 192, 0.6));
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    rgba(192, 192, 192, 0.6)
+  );
   justify-self: end;
   border-radius: 999px;
 }
@@ -319,7 +353,10 @@ body {
   background: rgba(26, 26, 26, 0.8);
   border: 1px solid rgba(192, 192, 192, 0.15);
   box-shadow: 0 18px 32px rgba(0, 0, 0, 0.45);
-  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
 .feature-card:hover,
@@ -361,7 +398,11 @@ body {
   width: min(100%, 360px);
   padding: 1.2rem;
   border-radius: 26px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.55));
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(0, 0, 0, 0.55)
+  );
   border: 1px solid rgba(192, 192, 192, 0.15);
   box-shadow: 0 25px 40px rgba(0, 0, 0, 0.56);
 }
@@ -424,7 +465,12 @@ body {
 
 .preview-divider {
   height: 1px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(192, 192, 192, 0.4), rgba(255, 255, 255, 0));
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    rgba(192, 192, 192, 0.4),
+    rgba(255, 255, 255, 0)
+  );
 }
 
 .preview-actions {
@@ -448,7 +494,11 @@ body {
   padding: 4rem 1.5rem;
   border-radius: 28px;
   margin: 4rem 0 3rem;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.7));
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(0, 0, 0, 0.7)
+  );
   border: 1px solid rgba(192, 192, 192, 0.2);
   text-align: center;
   overflow: hidden;
@@ -520,16 +570,12 @@ body {
 .ambient-lines {
   position: fixed;
   inset: 0;
-  background-image: linear-gradient(
-      120deg,
-      rgba(255, 255, 255, 0.04) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      rgba(255, 255, 255, 0.03) 1px,
-      transparent 1px
-    );
-  background-size: 220px 220px, 200px 200px;
+  background-image:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size:
+    220px 220px,
+    200px 200px;
   opacity: 0.25;
   z-index: 0;
   mix-blend-mode: screen;
@@ -540,7 +586,11 @@ body {
 .ambient-dots {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.12) 1px,
+    transparent 1px
+  );
   background-size: 90px 90px;
   opacity: 0.18;
   z-index: 0;
