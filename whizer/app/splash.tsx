@@ -16,7 +16,7 @@ import { theme } from '@/constants/global-theme';
 import { STORAGE_KEYS } from '@/constants/storage';
 
 const AnimatedGradient = Animated.createAnimatedComponent(LinearGradient);
-const AnimatedImage = Animated.createAnimatedComponent(Image);
+const AnimatedImage2 = Animated.Image;
 
 const LOGO = require('@/assets/icon.png');
 

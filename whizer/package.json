@@ -28,7 +28,7 @@
     "@react-navigation/stack": "^7.4.9",
     "@tanstack/react-query": "^5.90.2",
     "axios": "^1.12.2",
-    "expo": "~54.0.13",
+    "expo": "^54.0.21",
     "expo-av": "~16.0.7",
     "expo-constants": "~18.0.9",
     "expo-file-system": "~19.0.17",
@@ -64,6 +64,5 @@
     "@types/react": "~19.1.0",
     "typescript": "~5.9.2"
   },
-  
   "private": true
 }
