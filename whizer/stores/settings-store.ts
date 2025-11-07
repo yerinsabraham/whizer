@@ -1,6 +1,8 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import type { StateStorage } from 'zustand/middleware';
+
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import type { ThemeMode } from '@/constants/global-theme';
 
@@ -15,6 +17,21 @@ type SettingsState = {
   markHydrated: () => void;
 };
 
+const createNoopStorage = (): StateStorage => ({
+  getItem: async () => null,
+  setItem: async () => undefined,
+  removeItem: async () => undefined,
+});
+
+const storage = createJSONStorage(() => {
+  // When running in a non-browser environment (SSR, tests) window is undefined.
+  if (typeof window === 'undefined') {
+    return createNoopStorage();
+  }
+
+  return AsyncStorage;
+});
+
 export const useSettingsStore = create<SettingsState>()(
   persist(
     set => ({
@@ -27,7 +44,7 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: 'whizer-settings',
-      storage: createJSONStorage(() => AsyncStorage),
+      storage,
       onRehydrateStorage: () => (state, error) => {
         if (error) {
           console.warn('Failed to rehydrate settings store', error);
