@@ -23,53 +23,6 @@
       </header>
 
       <main>
-        <section class="hero" id="top">
-          <div class="hero__glow"></div>
-          <div class="hero__grid">
-            <div class="hero__content">
-              <p class="hero__eyebrow">Ambient AI • Luxury Fintech</p>
-              <h1 class="hero__headline">
-                Send money through voice or text, from any app — instantly.
-              </h1>
-              <p class="hero__subcopy">
-                Whizer is your ambient AI for effortless payments and
-                intelligent financial experiences. Say it or type it — we handle
-                the rest in seconds.
-              </p>
-              <form class="waitlist-form" id="waitlist-form" novalidate>
-                <label for="email" class="sr-only">Join the waitlist</label>
-                <div class="waitlist-form__field">
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="Enter your email"
-                    autocomplete="email"
-                    required
-                    aria-describedby="form-feedback"
-                  />
-                  <button type="submit" class="button button--primary">
-                    Join Waitlist
-                  </button>
-                </div>
-                <p class="form-feedback" id="form-feedback" role="status"></p>
-              </form>
-            </div>
-            <div class="hero__visual" aria-hidden="true">
-              <div class="card-orbit">
-                <div class="orb orb--one"></div>
-                <div class="orb orb--two"></div>
-                <div class="card">
-                  <div class="card__chip"></div>
-                  <div class="card__brand">Whizer</div>
-                  <div class="card__wave"></div>
-                  <div class="card__label">Ambient AI Card</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section class="features" aria-labelledby="feature-heading">
           <div class="section-heading">
             <h2 id="feature-heading">An AI-native payment companion</h2>
@@ -113,12 +66,22 @@
                   </div>
                   <div class="preview-balance">
                     <span class="label">Balance</span>
-                    <span class="amount">$24,860.00</span>
+                    <span class="amount">&#8358;24,860.00</span>
                   </div>
                   <div class="preview-command">
-                    “Hey Whizer, send $250 to Maya.”
+                    "Hey Whizer, send &#8358;250 to Maya."
                   </div>
                   <div class="preview-response">Done. Transfer complete.</div>
+                  <div class="preview-command">
+                    "Send &#8358;500 airtime to my Airtel line."
+                  </div>
+                  <div class="preview-response">Done. Airtime recharge complete.</div>
+                  <div class="preview-command">
+                    "What did I spend most on today?"
+                  </div>
+                  <div class="preview-response">
+                    You spent more money on food and clothes today.
+                  </div>
                   <div class="preview-divider"></div>
                   <div class="preview-actions">
                     <button class="pill">Send</button>
@@ -139,14 +102,57 @@
             <p>
               Access launches soon. Secure your place on the Whizer waitlist.
             </p>
-            <a
-              class="button button--secondary"
-              href="https://tally.so/r/whizer-waitlist"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Join the Waitlist
-            </a>
+            <div class="loops-form" data-loops-form>
+              <form
+                class="loops-form__form"
+                action="https://app.loops.so/api/newsletter-form/cmhph32d72hiswz0icdzec5si"
+                method="POST"
+                novalidate
+              >
+                <label for="loops-email" class="sr-only">Email address</label>
+                <div class="loops-form__field">
+                  <input
+                    id="loops-email"
+                    class="loops-form__input"
+                    type="email"
+                    name="newsletter-form-input"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <button
+                    type="submit"
+                    class="button button--secondary loops-form__submit"
+                    data-loops-submit
+                  >
+                    Join Waitlist
+                  </button>
+                  <button
+                    type="button"
+                    class="button button--secondary loops-form__loading"
+                    data-loops-loading
+                    disabled
+                  >
+                    Please wait...
+                  </button>
+                </div>
+                <p class="loops-form__feedback" data-loops-feedback role="status"></p>
+              </form>
+              <p class="loops-form__feedback loops-form__feedback--success" data-loops-success role="status">
+                Thanks! We'll be in touch!
+              </p>
+              <p class="loops-form__feedback loops-form__feedback--error" data-loops-error role="status">
+                Oops! Something went wrong, please try again.
+              </p>
+              <button
+                type="button"
+                class="loops-form__reset"
+                data-loops-reset
+                aria-label="Back to the waitlist form"
+              >
+                &larr; Back
+              </button>
+            </div>
           </div>
         </section>
       </main>
@@ -170,3 +176,4 @@
     <script src="script.js"></script>
   </body>
 </html>
+

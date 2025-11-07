@@ -119,38 +119,106 @@ body {
   margin: 0;
 }
 
-.waitlist-form {
+.loops-form {
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.loops-form__form {
   display: grid;
   gap: 0.75rem;
 }
 
-.waitlist-form__field {
+.loops-form__field {
   display: flex;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem;
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(192, 192, 192, 0.25);
-  border-radius: 999px;
-  padding: 0.4rem;
   backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 25px 60px rgba(0, 0, 0, 0.35);
 }
 
-.waitlist-form input {
+.loops-form__input {
   flex: 1;
-  padding: 0.85rem 1.25rem;
+  padding: 0.9rem 1.25rem;
   border: none;
   border-radius: 999px;
   background: transparent;
   color: var(--color-white);
   font-size: 1rem;
+  min-width: 140px;
 }
 
-.waitlist-form input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+.loops-form__input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
 }
 
-.waitlist-form input:focus {
+.loops-form__input:focus {
   outline: none;
   box-shadow: 0 0 0 2px rgba(192, 192, 192, 0.4);
+}
+
+.loops-form__submit,
+.loops-form__loading {
+  border-radius: 999px;
+  padding-inline: 1.75rem;
+  min-width: 150px;
+}
+
+.loops-form__loading {
+  display: none;
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.loops-form__feedback {
+  display: none;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  text-align: center;
+  min-height: 1.5em;
+}
+
+.loops-form__feedback[data-visible="true"] {
+  display: block;
+}
+
+.loops-form__feedback--success {
+  color: #9be7c4;
+}
+
+.loops-form__feedback--error {
+  color: #f5a4b6;
+}
+
+.loops-form__reset {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin: 0 auto;
+}
+
+.loops-form__reset[data-visible="true"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.loops-form__reset:hover,
+.loops-form__reset:focus-visible {
+  color: var(--color-white);
+  text-decoration: underline;
 }
 
 .button {
@@ -647,13 +715,14 @@ body {
     padding-top: 1.5rem;
   }
 
-  .waitlist-form__field {
+  .loops-form__field {
     flex-direction: column;
     align-items: stretch;
     padding: 0.35rem;
   }
 
-  .button--primary {
+  .loops-form__submit,
+  .loops-form__loading {
     width: 100%;
   }
 
