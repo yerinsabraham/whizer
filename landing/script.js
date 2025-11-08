@@ -99,6 +99,7 @@ if (loopsContainer) {
       userGroup: "",
       mailingLists: "",
       email,
+      "newsletter-form-input": email,
     }).toString();
 
     try {
