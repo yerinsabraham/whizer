@@ -1,0 +1,41 @@
+{
+  "name": "whizer-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
+    "@paystack/inline-js": "^2.22.7",
+    "@tanstack/react-query": "^5.90.20",
+    "@types/paystack": "^2.0.5",
+    "axios": "^1.13.5",
+    "clsx": "^2.1.1",
+    "firebase": "^12.9.0",
+    "framer-motion": "^12.33.0",
+    "next": "16.1.6",
+    "paystack": "^2.0.1",
+    "react": "19.2.3",
+    "react-camera-pro": "^1.4.0",
+    "react-dom": "19.2.3",
+    "react-hook-form": "^7.71.1",
+    "styled-components": "^6.3.9",
+    "tailwind-merge": "^3.4.0",
+    "zod": "^4.3.6",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,17 @@
+// Firebase Storage rules
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Users can upload their own KYC documents
+    match /users/{userId}/kyc/{document} {
+      allow read, write: if request.auth != null && request.auth.uid == userId
+        && resource.size < 10 * 1024 * 1024; // 10MB limit
+    }
+    
+    // Users can upload profile pictures
+    match /users/{userId}/profile/{image} {
+      allow read, write: if request.auth != null && request.auth.uid == userId
+        && resource.size < 5 * 1024 * 1024; // 5MB limit
+    }
+  }
+}

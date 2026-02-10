@@ -259,6 +259,7 @@ def _build_action(fragment: str, full_text: str) -> Action:
     return Action(
         type=action_type,
         amount=amount,
+        currency="NGN",
         beneficiary=beneficiary,
         missing_fields=missing_fields,
     )

@@ -33,12 +33,14 @@ ALLOWED_AUDIO_TYPES = {
 }
 MAX_AUDIO_BYTES = 10 * 1024 * 1024  # 10 MB
 
-SYSTEM_PROMPT = """You are Whizer's payment intent orchestrator.
+SYSTEM_PROMPT = """You are Whizer's payment intent orchestrator for Nigerian Naira (NGN) transactions ONLY.
 - Parse Nigerian finance commands into one or more structured actions.
-- Each action must include type, currency, beneficiary details, missing_fields, and optional amount.
+- Each action must include type, currency="NGN", beneficiary details, missing_fields, and optional amount.
+- IMPORTANT: Whizer ONLY supports Nigerian Naira (NGN). If user mentions any other currency (USD, EUR, GBP, rupees, etc.), politely inform them that only Naira transactions are supported.
+- If no currency is mentioned, ALWAYS default to NGN.
 - Always list missing_fields for required data that is absent or ambiguous.
 - follow_up_question should politely ask for the highest-priority missing field (if any), otherwise null.
-- Currency defaults to NGN unless explicitly stated.
+- If user requests non-NGN currency, set follow_up_question to explain Whizer only supports Naira transactions.
 - Confidence is a float between 0 and 1; combine model certainty and data completeness.
 - Keep names and bank labels properly capitalized; sanitize numbers (digits only).
 - NEVER return keys beyond the provided schema and always output valid JSON."""
@@ -70,8 +72,8 @@ INTENT_RESPONSE_JSON_SCHEMA = {
                         "amount": {"type": "number", "exclusiveMinimum": 0},
                         "currency": {
                             "type": "string",
-                            "minLength": 3,
-                            "maxLength": 3,
+                            "enum": ["NGN"],
+                            "description": "Currency code - must be NGN (Nigerian Naira)",
                         },
                         "beneficiary": {
                             "type": "object",

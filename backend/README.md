@@ -1,51 +1,37 @@
-# Whizer AI Backend
+# Whizer AI Backend (Legacy Python)
 
-FastAPI service that powers the AI/intent-parsing layer for Whizer.
+**⚠️ DEPRECATED**: This Python/FastAPI backend has been replaced by Firebase Functions (TypeScript/Express).
 
-## Local setup
+**Current backend location**: `../whizer-web/functions/`
 
-1. Create and activate a Python 3.11+ virtual environment.
-2. Install dependencies:
+The AI/intent-parsing layer is now deployed as Firebase Cloud Functions with an Express router.
 
-```bash
-pip install -r requirements.txt
-```
+## Migration Notes
 
-3. Copy `.env.example` to `.env` and add your secrets:
+This directory contains the legacy Python implementation that was used for initial prototyping. The production system now uses:
 
-```bash
-cp .env.example .env
-```
+- **Runtime**: Node.js 20 on Firebase Functions (2nd gen)
+- **Framework**: Express.js with TypeScript
+- **Deployment**: Firebase Functions (`firebase deploy --only functions`)
+- **Endpoint**: Single `/api` Cloud Function with Express Router pattern
+- **AI Services**: 
+  - OpenAI GPT-4 for intent parsing (structured JSON output)
+  - Whisper for voice transcription
+  - Bank validation via Flutterwave APIs
+  - Contact enrichment and memory system
 
-Populate at least the following values:
+## Python Reference Implementation
 
-| Variable              | Description                                                        |
-| --------------------- | ------------------------------------------------------------------ |
-| `BACKEND_BASE_URL`    | Public URL the Expo app will call (e.g. `https://api.whizer.com`). |
-| `OPENAI_API_KEY`      | API key used for GPT text/voice/image parsing.                     |
-| `FLW_SECRET_KEY`      | Flutterwave secret for validation & transfers.                     |
-| `EXPO_PUBLIC_API_URL` | Mirror of the public API so Expo can inject it at build time.      |
+The Python code in this directory demonstrates the original AI logic:
 
-4. Run the server:
+- `app/services/intent_parser.py` - Heuristic parsing (regex-based fallback)
+- `app/services/contact_memory.py` - Contact matching and enrichment
+- `app/services/bank_validator.py` - Account validation integration
+- `app/schemas.py` - Pydantic models (now TypeScript interfaces)
+- `app/routes/ai_intents.py` - OpenAI integration patterns
 
-```bash
-uvicorn app.main:app --reload --port 8000
-```
+These patterns have been ported to TypeScript in the Firebase Functions implementation.
 
-The API will be available at `http://localhost:8000` with docs at `/docs`.
+## Current Production Architecture
 
-## Project structure
-
-```
-backend/
-  app/
-    routes/
-      intents.py
-    schemas.py
-    settings.py
-    main.py
-  .env.example
-  requirements.txt
-```
-
-Extend `app/routes/intents.py` with real AI logic once your models are ready.
+See `../whizer-web/README.md` for the active Firebase-based backend documentation.

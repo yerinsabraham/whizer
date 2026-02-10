@@ -1,4 +1,10 @@
 Whizer — Technical Architecture
+> **Current Implementation Status (Feb 2026)**  
+> **Production**: Web application (Next.js + Firebase) - https://whizer-3d6a5.web.app  
+> **In Development**: React Native mobile app  
+> **Backend**: Firebase Cloud Functions with Express.js (replaced original AWS/NestJS plan)  
+> 
+> This document describes both the original architectural vision (AWS-based) and the current Firebase implementation. See Section 3 for current backend details.
 0) Purpose & Scope
 
 Define a scalable, secure, AI-first payments platform:
@@ -47,7 +53,44 @@ Mobile app ↔ card via BLE (Nordic nRF) + Secure Element (NXP) + E-Ink status.
 
 Voice “Hey Whizer” on card (edge AI) → BLE → app → backend.
 
-2) Client Architecture (Mobile)
+## 2) Client Architecture
+
+> **Note**: The web application (Next.js) is currently in production. Mobile app (React Native) is planned.  
+> Web app features: Voice recording with silence detection, AI intent parsing, NGN-only currency, contact management.
+
+### 2.1) Web Application (Production)
+
+**Tech Stack**
+- Next.js 16.1.6 (App Router, Turbopack)
+- Firebase Hosting (static export)
+- Zustand for state management
+- Framer Motion for animations
+- TypeScript throughout
+
+**Live URL**: https://whizer-3d6a5.web.app
+
+**Key Features Implemented**
+- ✅ Voice recording with **auto-stop on silence** (2-second threshold)
+- ✅ Real-time audio visualization (5 frequency bars)  
+- ✅ AI contact modal (auto-opens when beneficiary details missing)
+- ✅ **NGN-only** currency (rejects USD, EUR, etc.)
+- ✅ Smart currency defaults (no currency = NGN)
+- ✅ PIN-protected transactions
+- ✅ Firebase Authentication integration
+
+**Voice UX Flow**
+1. User taps mic button
+2. Recording starts with live audio visualization
+3. **Silence detection**: Auto-stops after 2s of quiet (no manual stop needed)
+4. "Transcribing..." indicator appears
+5. Audio → Whisper API → text
+6. Text → GPT-4 → structured intent
+7. If beneficiary missing → Contact modal opens (name pre-filled)
+8. User adds bank details → saves → intent retries automatically
+9. PIN modal for confirmation
+10. Transaction executes
+
+### 2.2) Mobile Application (Planned - React Native)
 
 Framework: React Native (Expo EAS for builds)
 
@@ -94,50 +137,110 @@ Motion: Reanimated micro-interactions, 200–250ms ease-in-out.
 
 Components are dark, airy, with crisp typography (Inter/Manrope).
 
-3) Backend Architecture
+## 3) Backend Architecture
 
-Core: Node.js (NestJS), TypeScript
-API Boundary: REST + (future) WebSocket for live tx status.
+**Current Implementation: Firebase Functions + Express (TypeScript)**
 
-Services (separate modules/microservices as scale grows)
+The production backend runs on Firebase Cloud Functions (2nd gen) with an Express.js router pattern.
 
-Auth Svc: Cognito + JWT (short TTL), device binding, refresh tokens.
+### Core Stack
+- **Runtime**: Node.js 20
+- **Framework**: Express.js with TypeScript
+- **Platform**: Firebase Cloud Functions (us-central1)
+- **Deployment**: Single `/api` Cloud Function with Express Router
+- **CORS Solution**: Firebase Hosting rewrites (`/api/**` → Cloud Function)
 
-User Svc: profiles, settings, voice settings.
+### API Routes (Express Router)
 
-KYC Svc: BVN/name-match, ID OCR, liveness (Dojah/SmileID adapters).
+All routes handled by single Cloud Function at `/api`:
 
-AI/NLU Svc: /ai/parse-intent (LLM) + regex backstop; OCR for screenshots.
+**Voice & AI**
+- `POST /api/transcribeAudio` - OpenAI Whisper transcription
+- `POST /api/parseIntent` - GPT-4 structured intent parsing
 
-Payments Svc: resolve account, transfer, bills/airtime; idempotency, retries.
+**Payments**
+- `POST /api/sendMoney` - Transfer execution
+- `POST /api/confirmPayment` - Payment confirmation  
+- `POST /api/buyAirtime` - Airtime purchase
+- `POST /api/payBill` - Bill payment
 
-Tx Svc: transaction lifecycle, receipts (PDF), export.
+**User & Data**
+- `POST /api/setupPin` - Create transaction PIN
+- `POST /api/verifyPin` - Verify PIN
+- `GET /api/hasPin` - Check PIN status
+- `POST /api/saveContact` - Add beneficiary
+- `GET /api/getContacts` - List contacts
+- `POST /api/logTransaction` - Record transaction
+- `GET /api/getTransactions` - Transaction history
 
-Notifications Svc: FCM/APNs, email (SES), WhatsApp Cloud API.
+### AI/NLU Service
 
-Webhooks Svc: PSP events (transfers, charge status), HMAC verified.
+**Intent Parsing**
+- **Primary**: OpenAI GPT-4 with structured JSON schema enforcement
+- **Fallback**: Heuristic regex-based parser (zero-dependency)
+- **Currency**: Nigerian Naira (NGN) only - rejects other currencies
+- **Default**: NGN when user doesn't specify currency
+- **Features**:
+  - Contact enrichment and name matching
+  - Real-time bank account validation (Flutterwave)
+  - Missing field detection with follow-up questions
+  - Confidence scoring
 
-Files Svc: S3 for screenshots, receipts; signed URLs.
+**Voice Transcription**
+- OpenAI Whisper API
+- Supports: m4a, mp4, aac, wav, mpeg, 3gpp (max 10MB)
+- Auto-silence detection on frontend (stops after 2s quiet)
 
-Data Layer
+### Data Layer
 
-PostgreSQL (RDS): users, kyc_profiles, payment_methods, beneficiaries, intents, transactions, receipts, audit_logs.
+**Firestore Collections**
+- `users` - User profiles, KYC status
+- `contacts` - Saved beneficiaries with bank details
+- `transactions` - Transfer history with metadata
+- `pins` - Hashed PINs for transaction verification
+- `intents` - Parsed intent history for analytics
 
-Redis: idempotency keys, short-lived session/OTP, rate limits.
+**Storage**
+- Firebase Storage for receipts and documents (future)
+- Secure client-side storage via browser localStorage (encrypted)
 
-S3: media, receipts (private bucket, object-lock on receipts).
+### External Services
 
-Infra
+**Payment Service Provider**
+- Flutterwave: Account validation, transfers, bills/airtime
+- Webhook handling for async payment updates
 
-API Gateway → ALB → ECS/Fargate (containers)
+**AI Services**  
+- OpenAI GPT-4: Intent parsing with structured output
+- OpenAI Whisper: Voice-to-text transcription
 
-Secrets: AWS Secrets Manager + SSM Parameter Store
+### Authentication & Security
+- Firebase Authentication (Email/Password, future: Phone)
+- JWT tokens with automatic refresh
+- 4-digit PIN protection for transactions
+- Firestore security rules for data access control
 
-IaC: Terraform
+### Infrastructure (Firebase)
+- **Hosting**: Static Next.js export served via Firebase Hosting CDN
+- **Functions**: Cloud Functions (2nd gen) with Express
+- **Database**: Firestore (NoSQL, real-time sync)
+- **Auth**: Firebase Authentication
+- **Monitoring**: Firebase App Monitoring + Cloud Logging
+- **Secrets**: Firebase Functions config + Cloud Secret Manager
 
-CDN for static assets: CloudFront
+### Deployment
+```bash
+# Build frontend
+npm run build
 
-WAF + Shield for edge protection
+# Deploy both hosting and functions
+firebase deploy --only "functions,hosting"
+```
+
+**Production URL**: https://whizer-3d6a5.web.app
+
+### Migration from FastAPI
+The original Python/FastAPI backend has been fully replaced by the Firebase Functions implementation. The Python code remains in `backend/` as reference for the AI logic patterns, which have been ported to TypeScript.
 
 4) Data Model (selected tables)
 
