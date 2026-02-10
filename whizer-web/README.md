@@ -114,8 +114,12 @@ whizer-web/
 3. **Configure environment variables**:
    
    Create `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+   
+   Edit `.env.local` with your Firebase configuration (from Firebase Console → Project Settings):
    ```env
-   # Firebase Config (from Firebase Console → Project Settings)
    NEXT_PUBLIC_FIREBASE_API_KEY=your-api-key
    NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
    NEXT_PUBLIC_FIREBASE_PROJECT_ID=your-project-id
@@ -123,15 +127,23 @@ whizer-web/
    NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your-sender-id
    NEXT_PUBLIC_FIREBASE_APP_ID=your-app-id
    
-   # OpenAI API Key (for client-side calls)
-   NEXT_PUBLIC_OPENAI_API_KEY=sk-...
+   # Paystack Public Key
+   NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY=pk_test_...
    ```
 
-4. **Configure Firebase Functions environment**:
+4. **Configure Secrets in Firebase Secret Manager**:
+   
+   **IMPORTANT**: API keys and secrets are managed securely in Firebase Secret Manager, not in `.env` files.
+   
+   See [SECRETS_SETUP.md](./SECRETS_SETUP.md) for detailed instructions.
+   
+   Quick setup:
    ```bash
-   firebase functions:config:set \
-     openai.key="your-openai-api-key" \
-     flutterwave.secret="your-flutterwave-secret-key"
+   # Set OpenAI API Key
+   firebase functions:secrets:set OPENAI_API_KEY
+   
+   # Set Paystack Secret Key
+   firebase functions:secrets:set PAYSTACK_SECRET_KEY
    ```
 
 ### Running Development Server

@@ -9,7 +9,7 @@ import cors from "cors";
 admin.initializeApp();
 
 const openaiApiKey = defineSecret("OPENAI_API_KEY");
-// const paystackSecretKey = defineSecret("PAYSTACK_SECRET_KEY"); // TODO: Enable when secret is configured
+const paystackSecretKey = defineSecret("PAYSTACK_SECRET_KEY");
 
 // ── Express App ──────────────────────────────────────────────────────────────
 const app = express();
